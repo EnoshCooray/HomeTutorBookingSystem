@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Tutors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .action-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+        .action-link:hover {
+            text-decoration: underline;
+        }
+        .action-delete {
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" style="max-width: 1000px;">
+    <div class="card" style="padding: 20px 40px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="margin: 0;">Available Tutors</h1>
+            <a href="/add-tutor" class="btn">Add New Tutor</a>
+        </div>
+        
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Qualification</th>
+                        <th>Hourly Rate</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="tutor : ${tutors}">
+                        <td th:text="${tutor.id}"></td>
+                        <td th:text="${tutor.name}" style="font-weight: 500; color: #111827;"></td>
+                        <td th:text="${tutor.phone}"></td>
+                        <td th:text="${tutor.subject}"></td>
+                        <td th:text="${tutor.qualification}"></td>
+                        <td th:text="${'$' + tutor.hourlyRate}"></td>
+                        <td>
+                            <a th:href="@{/edit-tutor/{id}(id=${tutor.id})}" class="action-link">Edit</a>
+                            <a th:href="@{/delete-tutor/{id}(id=${tutor.id})}" class="action-link action-delete">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="links-container" style="margin-top: 30px;">
+            <a href="/" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

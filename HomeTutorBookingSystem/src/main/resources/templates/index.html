@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home Tutor Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Home Tutor Booking System</h1>
+        <p>Welcome to the easiest way to find and manage home tutors.</p>
+
+        <div class="links-container">
+            <div style="width: 100%;">
+                <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 10px;">Tutor Management</p>
+                <a href="/add-tutor" class="btn">Add Tutor</a>
+                <a href="/view-tutors" class="btn btn-secondary">View Tutors</a>
+            </div>
+
+            <div style="margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 20px; width: 100%;">
+                <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 10px;">Account</p>
+                <a href="/profile" class="btn btn-secondary">My Profile</a>
+                <a href="/view-users" class="btn btn-secondary">Manage Users</a>
+            </div>
+
+            <div style="margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 20px; width: 100%;">
+                <a href="/logout" class="btn" style="background-color: #ef4444;">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
